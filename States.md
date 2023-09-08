@@ -67,3 +67,34 @@ async def food_size_chosen(message: Message, state: FSMContext):
     )
     await state.clear()
 ```
+
+## How to cancel any state?
+
+Add such a command:
+
+```python
+@router.message(Command(commands=["cancel"]))
+@router.message(F.text.lower() == "cancel")
+async def cmd_cancel(message: Message, state: FSMContext):
+    await state.clear()
+    await message.answer(
+        text="Action is canceled",
+        reply_markup=ReplyKeyboardRemove()
+    )
+```
+
+## Different strategies of FSM:
+
+* USER_IN_CHAT is the default strategy. The state and data are different for each user in each chat. That is, the user will have different states and data in other groups, as well as in the DM with the bot.
+* CHAT - state, and data are common to the entire chat. In the DM the difference is unnoticeable, but in the group, all participants will have the same state and common data.
+* GLOBAL_USER - In all chats the same user will have the same state and data.
+* USER_IN_TOPIC - A user can have different states depending on the topic in the supergroup-forum.
+
+To set up the strategy you need the following code:
+
+```python
+from aiogram.fsm.strategy import FSMStrategy
+
+async def main():
+    dp = Dispatcher(storage=MemoryStorage(), fsm_strategy=FSMStrategy.CHAT)
+```
