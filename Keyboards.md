@@ -113,7 +113,7 @@ async def callbacks_num_change_fab(
 async def callbacks_num_finish_fab(callback: types.CallbackQuery):
     user_value = user_data.get(callback.from_user.id, 0)
 
-    await callback.message.edit_text(f"Итого: {user_value}")
+    await callback.message.edit_text(f"Total: {user_value}")
     await callback.answer()
 ```
 
